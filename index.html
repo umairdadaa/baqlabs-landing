@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>BaqLabs — Exchange-grade backtesting</title>
+    <meta name="color-scheme" content="light" />
+    <link rel="stylesheet" href="styles.css" />
+    <!-- Optional: lottie-player web component (if you want to use Lottie) -->
+    <script src="https://unpkg.com/@lottiefiles/lottie-player@latest/dist/lottie-player.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <div class="logo">BQ</div>
+        <div class="brand-text">
+          <div class="name">BaqLabs</div>
+          <div class="tag">Exchange-grade backtesting</div>
+        </div>
+      </div>
+
+      <nav class="top-nav" aria-label="Main Navigation">
+        <a href="#features">Features</a>
+        <a href="#waitlist" id="nav-join">Join Waitlist</a>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <main>
+      <section class="hero" id="hero">
+        <!-- particle background canvas -->
+        <canvas id="particles-canvas" aria-hidden="true"></canvas>
+
+        <div class="hero-inner container">
+          <div class="hero-copy reveal-up">
+            <h1>Backtesting that behaves like the real market</h1>
+            <p class="lead">
+              Train and validate strategies in an engineering-grade sandbox —
+              exchange microstructure, precise latency control, queue mechanics,
+              and ML integration.
+            </p>
+
+            <div class="hero-ctas">
+              <button class="btn primary" id="open-waitlist">
+                Join Waitlist
+              </button>
+              <button class="btn glass" id="explore-features">
+                Explore Features
+              </button>
+            </div>
+
+            <ul class="hero-highlights" aria-hidden="true">
+              <li><strong>Latency 10µs–250ms</strong></li>
+              <li><strong>Tick-by-tick MBO replay</strong></li>
+              <li><strong>Monaco-based coding & ML</strong></li>
+            </ul>
+          </div>
+
+          <div class="hero-panel reveal-up delay-08">
+            <!-- glass card with Lottie placeholder (replace the src with your chosen animation) -->
+            <div class="glass-card">
+              <!-- Optional: use lottie-player; replace src with any valid lottie JSON URL -->
+              <div class="lottie-wrap" aria-hidden="true">
+                <lottie-player
+                  id="hero-lottie"
+                  src="https://assets9.lottiefiles.com/packages/lf20_j1adxtyb.json"
+                  background="transparent"
+                  speed="0.9"
+                  style="width: 100%; height: 260px"
+                  loop
+                  autoplay
+                >
+                </lottie-player>
+              </div>
+
+              <div class="card-stats">
+                <div class="stat">
+                  <span class="stat-value">10µs</span
+                  ><span class="stat-label">min latency</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value">250ms</span
+                  ><span class="stat-label">max latency</span>
+                </div>
+                <div class="stat">
+                  <span class="stat-value">MBO</span
+                  ><span class="stat-label">tick replay</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- FEATURES -->
+      <section id="features" class="section">
+        <div class="container">
+          <h2 class="section-title reveal-up">Core features</h2>
+          <div class="grid features-grid">
+            <article class="feature-card reveal-up delay-06">
+              <div class="feature-icon">⏱</div>
+              <h3>Latency Controls</h3>
+              <p>
+                Fine-grain network latency from microseconds to hundreds of
+                milliseconds for realistic timing tests.
+              </p>
+            </article>
+
+            <article class="feature-card reveal-up delay-08">
+              <div class="feature-icon">🔁</div>
+              <h3>Order Book Replay</h3>
+              <p>
+                Replays MBO tick-by-tick to reproduce live order flow and
+                microstructure behavior.
+              </p>
+            </article>
+
+            <article class="feature-card reveal-up delay-10">
+              <div class="feature-icon">📊</div>
+              <h3>Queue Positioning</h3>
+              <p>
+                Simulate exact queue position mechanics so fill probability and
+                slippage match reality.
+              </p>
+            </article>
+
+            <article class="feature-card reveal-up delay-12">
+              <div class="feature-icon">🤖</div>
+              <h3>AI Model Training</h3>
+              <p>
+                Train XGBoost/LSTM/RL models inside the sandbox and validate
+                against real replay scenarios.
+              </p>
+            </article>
+
+            <article class="feature-card reveal-up delay-14">
+              <div class="feature-icon">💻</div>
+              <h3>Strategy Coding Interface</h3>
+              <p>
+                Monaco-based editor + live sandbox — code, run and iterate
+                without leaving the browser.
+              </p>
+            </article>
+
+            <article class="feature-card reveal-up delay-16">
+              <div class="feature-icon">⚡</div>
+              <h3>Performance Metrics</h3>
+              <p>
+                Get latency histograms, micro-fill analytics, queue degradation
+                reports, and session diagnostics.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- WAITLIST -->
+      <section id="waitlist" class="section">
+        <div class="container">
+          <div class="waitlist-wrap reveal-up delay-08">
+            <div class="waitlist-left">
+              <h2>Join the private beta</h2>
+              <p>Sign up to get early access, API keys, and launch updates.</p>
+            </div>
+
+            <form id="waitlist-form" class="waitlist-form" novalidate>
+              <input
+                id="wl-name"
+                name="name"
+                type="text"
+                placeholder="Full name"
+                autocomplete="name"
+                required
+              />
+              <input
+                id="wl-email"
+                name="email"
+                type="email"
+                placeholder="Email address"
+                autocomplete="email"
+                required
+              />
+              <div class="form-row">
+                <button class="btn primary" type="submit">
+                  Get on the list
+                </button>
+                <button class="btn glass" type="button" id="open-modal">
+                  Modal
+                </button>
+              </div>
+
+              <div
+                id="waitlist-confirm"
+                class="confirmation"
+                aria-live="polite"
+                hidden
+              >
+                ✅ Thanks — you've been added to the waitlist.
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div>© <strong>BaqLabs</strong> 2025</div>
+        <div class="footer-links">
+          <a href="#">Privacy Policy</a>
+          <a href="#">Terms</a>
+          <a href="#">Contact</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- WAITLIST MODAL -->
+    <div class="modal-backdrop" id="modal" aria-hidden="true">
+      <div
+        class="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="modal-title"
+      >
+        <h3 id="modal-title">Join BaqLabs waitlist</h3>
+        <form id="modal-form" class="modal-form" novalidate>
+          <input id="modal-name" type="text" placeholder="Full name" required />
+          <input
+            id="modal-email"
+            type="email"
+            placeholder="Email address"
+            required
+          />
+          <div class="form-row">
+            <button type="submit" class="btn primary">Join</button>
+            <button type="button" class="btn glass" id="close-modal">
+              Close
+            </button>
+          </div>
+          <div id="modal-confirm" class="confirmation" hidden>
+            ✅ You're on the list — we'll email you.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="scripts.js" defer></script>
+  </body>
+</html>
